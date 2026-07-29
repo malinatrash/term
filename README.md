@@ -2,6 +2,8 @@
 
 Portable macOS terminal setup matching the current iTerm2 environment.
 
+[![Validate installer](https://github.com/malinatrash/term/actions/workflows/validate.yml/badge.svg)](https://github.com/malinatrash/term/actions/workflows/validate.yml)
+
 It installs:
 
 - iTerm2 and JetBrains Mono Nerd Font;
@@ -13,22 +15,30 @@ It installs:
 - the current iTerm2 colors, background image, font, blur, transparency,
   100,000-line scrollback, and silent bell behavior.
 
-## Install
+## One-command install
 
-After cloning or copying this repository to a new Mac:
+Paste this into Terminal on a new Mac:
 
 ```bash
-./install.sh
+curl -fsSL https://raw.githubusercontent.com/malinatrash/term/main/bootstrap.sh | bash
 ```
 
-Once the repository has a remote, the whole bootstrap can be a single command:
+The bootstrap downloads the public repository to a temporary directory, runs
+the installer, and removes the temporary files when it finishes.
+
+If you prefer to inspect the source before running it:
 
 ```bash
-git clone <repository-url> ~/dev/pet/term && ~/dev/pet/term/install.sh
+git clone https://github.com/malinatrash/term.git ~/dev/pet/term
+cd ~/dev/pet/term
+./install.sh
 ```
 
 The installer is safe to run again. Existing configuration files are copied to
 `~/.term-backups/<timestamp>` before they are replaced.
+
+The installer displays every stage explicitly and uses a colored spinner for
+long-running steps. If a step fails, its captured output is printed immediately.
 
 Restart iTerm2 after installation. A new shell can be loaded without restarting:
 

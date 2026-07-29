@@ -1,0 +1,27 @@
+name: Validate installer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate shell scripts
+        run: |
+          bash -n install.sh
+          bash -n bootstrap.sh
+          zsh -n config/zshrc
+
+      - name: Validate profile and repository
+        run: |
+          jq empty iterm2/term-profile.json.template
+          test -s assets/background.webp
+          git diff --check
