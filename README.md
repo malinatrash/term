@@ -27,6 +27,12 @@
 
 <br>
 
+> [!TIP]
+> **This fork ships a complete macOS terminal setup.** The recommended installer
+> installs Ghostty, JetBrainsMono Nerd Font, the animated cursor shader shown
+> above, Iris, and the complete portable zsh toolchain. It does not install or
+> modify iTerm2.
+
 **IRIS is built on top of TTY, so it runs everywhere. It just needs a terminal!**
 
 Run iris wherever you already work; your local machine, a remote server, or anywhere you can ssh. Each suggestion menu renders directly inline inside your real terminal session, not an app's imitation of one, so it never breaks full-screen TUIs or terminal formatting. Automatically index your aliases and shell history to suggest commands that match your actual workflow in real time. Change configurations and propagate them instantly without restarting your shell. One single local native Go binary, not an app: no gui, no electron, no mac-only wrapper, no account, no telemetry. (if you've used fig: it's that, rebuilt to run purely on TTY)
@@ -77,26 +83,47 @@ Shell plugins are great, but they also come with trade-offs. And also, not every
 
 ## Install
 
-#### Dependencies
+### Complete macOS setup
 
-- OS: Linux or macOS
-- Terminal emulator with ANSI color support
-- Go 1.24 or newer (if building from source)
+Requirements:
 
+- macOS 13 or newer
+- an administrator account if Homebrew is not installed yet
 
-#### Method 1: Install script (recommended)
+Run one command:
 
 ```bash
-curl -sSL https://raw.githubusercontent.com/malinatrash/term/main/scripts/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/malinatrash/term/main/scripts/install.sh | sh
 ```
 
-#### Method 2: Go install
+The colored installer shows every stage and configures:
+
+- Ghostty from its Homebrew cask
+- JetBrainsMono Nerd Font
+- the bundled smooth cursor shader
+- the minimal translucent Ghostty profile
+- the latest stable Iris release and zsh autostart
+- Starship and Oh My Zsh
+- fzf, zoxide, eza, bat, fd, Git Delta and zsh syntax highlighting
+- the portable aliases, history and fuzzy-search configuration
+
+Existing Ghostty and zsh files are backed up under
+`~/.term-backups/<timestamp>` before they are changed. Run the read-only
+verification any time with:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/malinatrash/term/main/scripts/install.sh | sh -s -- --check
+```
+
+### Iris only
+
+If you only need the Iris binary without Ghostty:
 
 ```bash
 go install github.com/versenilvis/iris/cmd/iris@latest
 ```
 
-#### Method 3: Build from source (for developers)
+### Build Iris from source
 
 ```bash
 git clone https://github.com/versenilvis/iris.git
@@ -107,7 +134,7 @@ just reload
 > [!WARNING]
 > Currently, Windows is not supported
 
-## Uninstall
+## Uninstall Iris
 
 To completely uninstall IRIS, remove all configurations, and clean up your shell integration files, simply run:
 

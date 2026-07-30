@@ -25,6 +25,21 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v5
 
+      - name: Validate terminal installer
+        run: |
+          sh -n scripts/install.sh
+          test -x scripts/install.sh
+          zsh -n config/zshrc
+          test -s Brewfile
+          test -s config/starship.toml
+          test -s config/iris/config.toml
+          test -s config/ghostty/config
+          test -s config/ghostty/shaders/cursor_smear.glsl
+          grep -Fq 'custom-shader = ~/.config/ghostty/shaders/cursor_smear.glsl' config/ghostty/config
+          grep -Fq 'cask "ghostty"' Brewfile
+          ! grep -Eiq 'brew install (--cask )?iterm2|cask[[:space:]]+"iterm2"' scripts/install.sh
+          ! grep -Eiq 'cask[[:space:]]+"iterm2"' Brewfile
+
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
