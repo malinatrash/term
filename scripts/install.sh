@@ -164,4 +164,39 @@ err() {
     exit 1
 }
 
+ensure_local_bin_on_path() {
+    shell_name=$(basename "${SHELL:-}")
+
+    case "${shell_name}" in
+        zsh)
+            shell_config="${ZDOTDIR:-${HOME}}/.zshrc"
+            path_line='export PATH="$HOME/.local/bin:$PATH"'
+            ;;
+        bash)
+            shell_config="${HOME}/.bashrc"
+            path_line='export PATH="$HOME/.local/bin:$PATH"'
+            ;;
+        fish)
+            shell_config="${HOME}/.config/fish/config.fish"
+            path_line='fish_add_path "$HOME/.local/bin"'
+            ;;
+        *)
+            return
+            ;;
+    esac
+
+    if [ -f "${shell_config}" ] && ! grep -Fqx "${path_line}" "${shell_config}"; then
+        tmp_config=$(mktemp)
+        {
+            echo "# Iris binary path"
+            echo "${path_line}"
+            echo ""
+            cat "${shell_config}"
+        } >"${tmp_config}"
+        mv "${tmp_config}" "${shell_config}"
+        echo "✓ Added ~/.local/bin to PATH before Iris autostart"
+    fi
+}
+
 main "$@"
+ensure_local_bin_on_path

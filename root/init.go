@@ -33,7 +33,7 @@ fi
 
 if [ -z "$IRIS_PID" ] && [ -z "$IRIS_RESCUE" ]; then
     export IRIS_ACTIVE_SHELL="zsh"
-    exec iris
+    exec "$HOME/.local/bin/iris"
 fi
 
 # Iris Autocomplete Hook
@@ -69,7 +69,7 @@ fi
 
 if [ -z "$IRIS_PID" ] && [ -z "$IRIS_RESCUE" ]; then
     export IRIS_ACTIVE_SHELL="bash"
-    exec iris
+    exec "$HOME/.local/bin/iris"
 fi
 
 # Iris Autocomplete Hook
@@ -97,7 +97,7 @@ end
 
 if status is-interactive; and not set -q IRIS_PID; and not set -q IRIS_RESCUE
     set -gx IRIS_ACTIVE_SHELL "fish"
-    exec iris
+    exec "$HOME/.local/bin/iris"
 end
 
 # Iris Autocomplete Hook
@@ -159,13 +159,13 @@ var setupCmd = &cobra.Command{
 		switch shellName {
 		case "zsh":
 			configFile = filepath.Join(shell.GetZshConfigDir(), ".zshrc")
-			evalCmd = `eval "$(iris init zsh)"`
+			evalCmd = `eval "$("$HOME/.local/bin/iris" init zsh)"`
 		case "bash":
 			configFile = filepath.Join(home, ".bashrc")
-			evalCmd = `eval "$(iris init bash)"`
+			evalCmd = `eval "$("$HOME/.local/bin/iris" init bash)"`
 		case "fish":
 			configFile = filepath.Join(shell.GetFishConfigDir(), "config.fish")
-			evalCmd = `iris init fish | source`
+			evalCmd = `"$HOME/.local/bin/iris" init fish | source`
 		default:
 			fmt.Printf("Unsupported shell: %s. Please add iris init manually.\n", shellName)
 			return
