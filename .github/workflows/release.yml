@@ -42,6 +42,8 @@ jobs:
           test -s config/ghostty/shaders/cursor_smear.glsl
           grep -Fq 'custom-shader = ~/.config/ghostty/shaders/cursor_smear.glsl' config/ghostty/config
           grep -Fq 'cask "ghostty"' Brewfile
+          grep -Fq 'IRIS_REPO="versenilvis/IRIS"' scripts/install.sh
+          grep -Fq 'releases/latest/download/checksums.txt' scripts/install.sh
           ! grep -Eiq 'brew install (--cask )?iterm2|cask[[:space:]]+"iterm2"' scripts/install.sh
           ! grep -Eiq 'cask[[:space:]]+"iterm2"' Brewfile
 

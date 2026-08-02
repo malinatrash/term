@@ -2,7 +2,7 @@
 set -eu
 
 SETUP_REPO="${TERM_SETUP_REPO:-malinatrash/term}"
-IRIS_REPO="${IRIS_REPO:-versenilvis/iris}"
+IRIS_REPO="versenilvis/IRIS"
 RAW_BASE="${TERM_SETUP_RAW_BASE:-https://raw.githubusercontent.com/${SETUP_REPO}/main}"
 IRIS_BIN_DIR="${IRIS_BIN_DIR:-${HOME}/.local/bin}"
 GHOSTTY_DIR="${HOME}/.config/ghostty"
@@ -282,11 +282,20 @@ iris_asset_name() {
 install_iris() {
     asset=$(iris_asset_name)
     archive="${TMP_DIR}/${asset}"
+    checksums="${TMP_DIR}/iris-checksums.txt"
     extract_dir="${TMP_DIR}/iris"
     url="https://github.com/${IRIS_REPO}/releases/latest/download/${asset}"
+    checksums_url="https://github.com/${IRIS_REPO}/releases/latest/download/checksums.txt"
 
     mkdir -p "${extract_dir}" "${IRIS_BIN_DIR}"
     curl -fsSL "${url}" -o "${archive}"
+    curl -fsSL "${checksums_url}" -o "${checksums}"
+
+    expected_checksum=$(awk -v asset="${asset}" '$2 == asset { print $1 }' "${checksums}")
+    [ -n "${expected_checksum}" ] || die "The official Iris checksum for ${asset} is missing."
+    actual_checksum=$(shasum -a 256 "${archive}" | awk '{ print $1 }')
+    [ "${actual_checksum}" = "${expected_checksum}" ] || die "The official Iris archive checksum did not match."
+
     tar -xzf "${archive}" -C "${extract_dir}"
     iris_source=$(find "${extract_dir}" -name iris -type f | head -1)
     [ -n "${iris_source}" ] || die "The Iris release did not contain an iris binary."
