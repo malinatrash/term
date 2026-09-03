@@ -1,6 +1,6 @@
 // Cursor trail shader that creates a hexagonal trailing effect
 //
-// Copyright (c) KroneCorylus and contributors
+// Copyright (c) 2025 Krone Corylus
 // Source: https://github.com/KroneCorylus/ghostty-shader-playground
 // License: MIT (see THIRD_PARTY_NOTICES.md)
 //

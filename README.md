@@ -1,323 +1,157 @@
-<div align="center">
-  <!-- <img width="50%" alt="banner" src="https://github.com/user-attachments/assets/c5ec623b-8259-473f-b7c3-3d01a64deb5d" /> -->
-  <!-- <img width="25%" alt="logo" src="https://github.com/user-attachments/assets/79d3913c-56b7-42cb-8b07-53e98f39322b" /> -->
-  <img width="15%" alt="logo" src="https://github.com/user-attachments/assets/10b7ca98-872b-44a2-bdcd-265f18aa0564" />
-  
-  <!-- <h1>IRIS</h1> -->
-  <p>IRIS (Intelligent Real-time Input Suggestion) - A shell auto-completion tool that works like code editor's IntelliSense</p>
-  
-  [![macOS](https://img.shields.io/badge/macOS-FFFFFF?style=for-the-badge&logo=apple&logoColor=black)](https://www.apple.com/macos/)
-  [![Linux](https://img.shields.io/badge/Linux-131415?style=for-the-badge&logo=linux&logoColor=white)](https://www.kernel.org/)
-  <br>
-  <!--[![GitHub Actions](https://img.shields.io/github/actions/workflow/status/versenilvis/IRIS/release.yml?branch=main&style=for-the-badge&logo=github&logoColor=white&label=Actions)](https://github.com/versenilvis/IRIS/actions/workflows/release.yml)-->
-  [![Status](https://img.shields.io/badge/status-beta-yellow?style=for-the-badge&logo=github&logoColor=white)]()
-  [![License: 0BSD](https://img.shields.io/badge/License-0BSD-blue?style=for-the-badge&logo=github&logoColor=white)](./LICENSE)
-  [![Documentation](https://img.shields.io/badge/docs-available-brightgreen?style=for-the-badge&logo=github&logoColor=white)](#install)
-  [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge&logo=github&logoColor=white)](./CONTRIBUTING.md)
-  
-  <a href="#why-iris-instead-of-fig">Comparison</a> · <a href="#install">Install</a> · <a href="#default-shortcuts">Shortcuts</a> · <a href="#configuration-guide">Configuration</a> · <a href="#reporting-bugs">Reporting bugs</a>
+# term
 
-</div>
-<div align="center">
-  <!-- <img width="800" height="450" alt="output" src="https://github.com/user-attachments/assets/fd586c5b-89b6-4f6a-af9c-29248db5edc3" />-->
-  <!-- <img width="1280" height="720" alt="output" src="https://github.com/user-attachments/assets/a1003bda-7722-4185-9514-f1bf83fbb504" /> -->
-  <img width="1920" height="1080" alt="Ghostty terminal showcase" src="https://github.com/user-attachments/assets/dc2434c2-4f59-4432-b77f-78e65c4d412e" />
-  👻 <i>Ghostty terminal</i>
-</div>
+Portable macOS terminal setup for Ghostty and Zsh.
 
-<br>
+[![Validate](https://github.com/malinatrash/term/actions/workflows/validate.yml/badge.svg)](https://github.com/malinatrash/term/actions/workflows/validate.yml)
+[![macOS](https://img.shields.io/badge/macOS-13%2B-black?logo=apple)](https://www.apple.com/macos/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> [!TIP]
-> **This fork ships a complete macOS terminal setup.** The recommended installer
-> installs Ghostty, JetBrainsMono Nerd Font, the animated cursor shader shown
-> above, Iris, and the complete portable zsh toolchain. It does not install or
-> modify iTerm2.
+The repository contains only the terminal installer and its configuration.
+[Iris](https://github.com/versenilvis/IRIS) is an external dependency installed
+from the author's official
+[Homebrew tap](https://github.com/versenilvis/homebrew-iris). No Iris source
+code or locally built Iris binary is shipped from this repository.
 
-**IRIS is built on top of TTY, so it runs everywhere. It just needs a terminal!**
+## Included
 
-Run iris wherever you already work; your local machine, a remote server, or anywhere you can ssh. Each suggestion menu renders directly inline inside your real terminal session, not an app's imitation of one, so it never breaks full-screen TUIs or terminal formatting. Automatically index your aliases and shell history to suggest commands that match your actual workflow in real time. Change configurations and propagate them instantly without restarting your shell. One single local native Go binary, not an app: no gui, no electron, no mac-only wrapper, no account, no telemetry. (if you've used fig: it's that, rebuilt to run purely on TTY)
-
-<!--
-  [![Status](https://img.shields.io/badge/status-beta-yellow?style=for-the-badge&logo=github&logoColor=white)]()
-  [![Documentation](https://img.shields.io/badge/docs-available-brightgreen?style=for-the-badge&logo=github&logoColor=white)](./docs)
-  [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=for-the-badge&logo=github&logoColor=white)](./.github/CONTRIBUTING.md)
--->
-
-## AI suggestions
-<div align="center">
-  <img width="1920" height="1080" alt="output" src="https://github.com/user-attachments/assets/ab80fe75-b5dd-4acd-84bb-45bca17ee3b7" />
-  <i>IRIS has AI suggestions like your code editor (API key/Local)</i>
-</div>
-
-## Why IRIS instead of Fig
-
-> [!IMPORTANT]
-> **[Fig](https://app.fig.io/) was officially sunset in September 2024 and migrated to Amazon Q Developer (which requires cloud authentication and proprietary bloat)**  
-> **IRIS is the lightweight, open-source, zero-telemetry alternative built purely on native Go and TTY with no accounts, no GUI app, and no background daemons required**
-
-### How it compares
-
-| Feature                     | IRIS                 | Fig              |
-| :-------------------------- | :------------------- | :--------------- |
-| **Platforms**               | Linux, macOS         | macOS only       |
-| **Engine**                  | Native Go (TTY)      | Electron         |
-| **Startup**                 | Near-zero overhead   | Low overhead     |
-| **UI**                      | Inline overlay       | GUI popover      |
-| **Remote SSH**              | TTY-native, portable | macOS GUI-bound  |
-| **Tmux**                    | ✓                    | Limited          |
-| **Linux virtual terminals** | ✓                    | -                |
-| **Memory**                  | Lightweight          | Electron runtime |
-
-## Why not shell autocomplete plugins?
-
-Shell plugins are great, but they also come with trade-offs. And also, not everyone use Zsh or Fish especially on SSH.
-
-| Feature                     | IRIS                    | Shell plugins                |
-| :-------------------------- | :---------------------- | :--------------------------- |
-| **Installation**            | Single binary           | Plugin manager required      |
-| **Shell support**           | Most shells supported   | Usually shell-specific       |
-| **Startup**                 | No shell initialization | Increases shell startup time |
-| **SSH**                     | One config              | Per-shell config             |
-| **Tmux**                    | ✓                       | Depends on the shell         |
-| **Linux virtual terminals** | ✓                       | Depends on the shell         |
+- Ghostty with JetBrainsMono Nerd Font and the bundled cursor shader;
+- the official stable Iris package from `versenilvis/iris`;
+- Oh My Zsh at a tested commit;
+- Starship, fzf, zoxide, eza, bat, fd, Git Delta, syntax highlighting, and
+  additional Zsh completions;
+- a portable Zsh layer with history, search, and common aliases.
 
 ## Install
 
-### Complete macOS setup
-
 Requirements:
 
-- macOS 13 or newer
-- an administrator account if Homebrew is not installed yet
+- macOS 13 or newer;
+- [Homebrew](https://brew.sh) already installed;
+- Git available on `PATH`.
 
-Run one command:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/malinatrash/term/main/scripts/install.sh | sh
-```
-
-The colored installer shows every stage and configures:
-
-- Ghostty from its Homebrew cask
-- JetBrainsMono Nerd Font
-- the bundled smooth cursor shader
-- the minimal translucent Ghostty profile
-- the latest stable Iris release and zsh autostart
-- Starship and Oh My Zsh
-- fzf, zoxide, eza, bat, fd, Git Delta and zsh syntax highlighting
-- the portable aliases, history and fuzzy-search configuration
-
-Existing Ghostty and zsh files are backed up under
-`~/.term-backups/<timestamp>` before they are changed. Run the read-only
-verification any time with:
+Clone the repository, inspect the installer, and run it from that checkout:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/malinatrash/term/main/scripts/install.sh | sh -s -- --check
+git clone https://github.com/malinatrash/term.git
+cd term
+sh scripts/install.sh
 ```
 
-### Iris only
+The installer deliberately refuses to run from a standalone pipe or partial
+download. It never downloads executable configuration from `main` and never
+installs Homebrew itself.
 
-If you only need the Iris binary without Ghostty:
+Useful options:
+
+```text
+--check    verify the current setup without changing it
+--no-open  do not launch Ghostty after installation
+```
+
+For example:
 
 ```bash
-go install github.com/versenilvis/iris/cmd/iris@latest
+sh scripts/install.sh --check
 ```
 
-### Build Iris from source
+## What the installer changes
+
+Existing files are copied to `~/.term-backups/<timestamp>` before replacement.
+Backup directories are private to the current user.
+
+| Path | Action |
+| --- | --- |
+| `~/.zshrc` (or `$ZDOTDIR/.zshrc`) | Preserved; one idempotent `term` source block is added |
+| `$XDG_CONFIG_HOME/term/zshrc` | Managed portable shell configuration |
+| `$XDG_CONFIG_HOME/term/starship.toml` | Managed Starship configuration |
+| `$XDG_CONFIG_HOME/term/oh-my-zsh` | Verified official Oh My Zsh checkout at the tested commit |
+| `$XDG_CONFIG_HOME/ghostty/config` | Replaced after backup |
+| `$XDG_CONFIG_HOME/ghostty/shaders/cursor_smear.glsl` | Replaced after backup |
+
+`$XDG_CONFIG_HOME` defaults to `~/.config`. The installer does not overwrite a
+user's main Starship configuration, does not modify `~/.oh-my-zsh`, and does
+not modify global Git or Homebrew directory permissions. Existing file
+symlinks are preserved and their content is backed up before writing.
+
+An exact `.zshrc` generated by the previous fork-based installer is backed up
+and migrated instead of being sourced a second time. In any other existing
+`.zshrc`, only stale Iris `init zsh` hook lines are removed; all other content
+is preserved.
+
+## Iris source policy
+
+The only Iris package declaration is a formula-level trust entry:
+
+```ruby
+brew "versenilvis/iris/iris", trusted: true
+```
+
+This is the Homebrew installation method documented by the official Iris
+project. Trust is limited to that formula rather than the entire external tap.
+At runtime, the shell resolves the formula prefix and launches that exact Iris
+binary before any legacy `~/.local/bin` entry. The validation suite rejects
+user-fork references, local Iris source trees, and workflows that build or
+publish Iris binaries.
+
+The installer does not delete an existing `~/.local/bin/iris`; it ignores it
+and reports it during `--check` so removal remains an explicit user decision.
+
+To install Iris without the rest of this setup, use the official command:
 
 ```bash
-git clone https://github.com/versenilvis/iris.git
-cd iris
-just reload
+brew install versenilvis/iris/iris
 ```
 
-> [!WARNING]
-> Currently, Windows is not supported
+## Update
 
-## Uninstall Iris
-
-To completely uninstall IRIS, remove all configurations, and clean up your shell integration files, simply run:
+Reconcile and update the packages declared by this repository with:
 
 ```bash
-iris uninstall
+brew update
+brew bundle --file Brewfile
 ```
 
-## Shell setup
+Configuration changes are applied by rerunning the installer. Each run creates
+a new backup before replacing an existing managed file.
 
-Add an alias to your shell configuration file to launch IRIS easily:
+## Remove
 
-**Zsh (`~/.zshrc`):**
-```zsh
-if command -v iris >/dev/null 2>&1; then
-    alias i="iris"
-fi
-```
+The installer deliberately does not delete user data. To remove the setup:
 
-**Bash (`~/.bashrc`):**
-```bash
-if command -v iris >/dev/null 2>&1; then
-    alias i="iris"
-fi
-```
+1. remove the block between `# >>> term setup >>>` and
+   `# <<< term setup <<<` from `~/.zshrc`;
+2. remove `$XDG_CONFIG_HOME/term` (normally `~/.config/term`);
+3. restore any desired Ghostty files from `~/.term-backups`, or remove the
+   managed Ghostty config and shader if there was no previous version;
+4. optionally uninstall packages with Homebrew.
 
-**Fish (`~/.config/fish/config.fish`):**
-```fish
-if command -v iris >/dev/null 2>&1
-    alias i="iris"
-end
-```
-## Configuration guide
-
-IRIS uses a clean TOML configuration file located at `~/.config/iris/config.toml`.
-
-### Creating & viewing config
+Iris itself can be removed with:
 
 ```bash
-iris config init
-iris config show
+brew uninstall versenilvis/iris/iris
 ```
 
-### Sample `config.toml`
+## Development
 
-```toml
-[core]
-version = 1
-shell = ""        # "zsh", "bash", "fish", or empty for auto-detection
-mode = "last"     # "last", "spec", or "history"
-debug = false
-expand-alias = true
+Run the same checks used by CI:
 
-[ui]
-style = "modern"  # "modern" or "classic"
-ghost-text = true
-hidden-files = false
-max-suggestions = 100
-max-height = 15
-nerd-fonts = true
-
-[keybindings]
-toggle-mode = "ctrl+r"
-toggle-menu = "ctrl+space"
-
-[git]
-filter-active-branch = true
-deduplicate-branches = true
-
-[updater]
-check-on-startup = true
-channel = "stable" # "stable" or "nightly"
-check-interval = "24h"
-
-[ai]
-enabled = false
-provider = "groq" # "groq" or "ollama"
-debounce_ms = 400
-
-# please use free subscription, that is enough for your daily usage
-[ai.providers.groq]
-endpoint = "https://api.groq.com/openai/v1/chat/completions"
-api_key_env = "GROQ_API_KEY" # or set api_key directly
-model = "llama-3.3-70b-versatile"
-timeout_ms = 3000
-
-[ai.providers.ollama]
-endpoint = "http://localhost:11434/v1/chat/completions"
-model = "qwen2.5-coder"
-timeout_ms = 5000
-```
-
-> [!NOTE]
-> Using `api_key_env` is recommended over hardcoding `api_key` in plain text to keep credentials out of configuration files.
-
-
-## Default shortcuts
-
-| Shortcut                           | Action                  | Description                                                               |
-| :--------------------------------- | :---------------------- | :------------------------------------------------------------------------ |
-| <kbd>Shift</kbd> + <kbd>Tab</kbd>  | Toggle menu             | Show or hide the suggestion menu.                                         |
-| <kbd>Esc</kbd>                     | Hide menu               | Temporarily hide the menu until the next key press.                       |
-| <kbd>Tab</kbd>                     | Accept suggestion       | Insert the currently selected suggestion into the prompt.                 |
-| <kbd>Enter</kbd>                   | Execute command         | Close the menu and send the current command to the shell.                 |
-| <kbd>↑</kbd>                       | Navigate up / history   | Move the selection up, or open command history when the prompt is empty.  |
-| <kbd>↓</kbd>                       | Navigate down / history | Move the selection down, or open command history when the prompt is empty.|
-| <kbd>→</kbd>                       | Accept ghost text       | Accept the faded ghost text suggestion when the menu is open.             |
-| <kbd>←</kbd> / <kbd>→</kbd>        | Move cursor             | Move the cursor inside the input buffer. Disabled when the prompt is empty|
-| <kbd>Ctrl</kbd> + <kbd>R</kbd>     | Switch mode             | Toggle between `spec` and `history` mode.                                 |
-| <kbd>Ctrl</kbd> + <kbd>A</kbd>     | Beginning of line       | Move the cursor to the start of the command line.                         |
-| <kbd>Ctrl</kbd> + <kbd>E</kbd>     | End of line             | Move the cursor to the end of the command line.                           |
-| <kbd>Ctrl</kbd> + <kbd>L</kbd>     | Clear screen            | Clear the terminal while preserving the input buffer and redrawing the menu. |
-| <kbd>Ctrl</kbd> + <kbd>U</kbd>     | Clear command           | Remove the entire current command and close the menu.                     |
-| <kbd>Ctrl</kbd> + <kbd>C</kbd>     | Cancel command          | Send `SIGINT`, clear the input buffer, and close the menu.                |
-| <kbd>Ctrl</kbd> + <kbd>W</kbd>     | Delete word             | Delete the word immediately before the cursor.                            |
-
-> [!NOTE]
-> With <kbd>Ctrl</kbd> + <kbd>A</kbd>, <kbd>Ctrl</kbd> + <kbd>E</kbd>, <kbd>Ctrl</kbd> + <kbd>W</kbd>, <kbd>Ctrl</kbd> + <kbd>U</kbd>, <kbd>Ctrl</kbd> + <kbd>L</kbd>, and <kbd>Ctrl</kbd> + <kbd>C</kbd>: they belong to your shell by default. IRIS handles them directly in raw mode so your cursor and menu stay in sync
-
-## Theme
-<div align="center">
-  <img width="1920" height="1080" alt="Kitty terminal showcase" src="https://github.com/user-attachments/assets/d45cf36e-6d7d-437a-9af9-28cd994bf55f" />
-  😺 <i>Kitty terminal</i>
-</div>
-
-> [!NOTE]
-> Currently, IRIS doesn't have custom theme but it does have 2 basic styles
-
-<table>
-  <tr>
-    <td align="center"><b>Modern style</b></td>
-    <td align="center"><b>Classic style</b></td>
-  </tr>
-  <tr>
-    <td><img width="100%" alt="spec" src="https://github.com/user-attachments/assets/cb92cc64-a08d-43ad-a412-22ab479e53aa" /></td>
-    <td><img width="100%" alt="spec" src="https://github.com/user-attachments/assets/6e68b330-39d9-4750-ac95-e94514ba4e7b" /></td>
-  </tr>
-  <tr>
-    <td><img width="100%" alt="history" src="https://github.com/user-attachments/assets/fd1a272a-19fe-472a-83d6-eec790813403" /></td>
-    <td><img width="100%" alt="history" src="https://github.com/user-attachments/assets/a1983d05-b771-4277-91cf-96009875979b" /></td>
-  </tr>
-</table>
-
-## Reporting bugs
-> [!NOTE]
-> When submitting a bug report, please include:
-> - A detailed description of the bug and steps to reproduce it
-> - Relevant log files captured while running in debug mode
-
-Run IRIS with debug mode:
 ```bash
-iris -d
-```
-or `config.toml`:
-```toml
-debug=true
+sh tests/run.sh
 ```
 
-> [!IMPORTANT]
-> **Since IRIS logs everything you type, you should only enable debug mode when you need to report bugs**
+The checks require Git, Zsh, Ruby, and Python 3.11 or newer. ShellCheck is used
+when installed and is mandatory in CI.
 
-If IRIS crashes, it will automatically save a crash log and show the path on your terminal (`~/.iris/crash.log`). Or you can find the path to the latest crash log by running:
-```bash
-iris crash-log
-```
-Please include this file when reporting a crash.
- 
-## Developer documentation
+The suite validates shell syntax, repository policy, local Markdown links,
+TOML syntax, migration/idempotency, symlink preservation, the managed Zsh
+block, and configuration files. CI runs those checks on Linux and macOS. A
+real package installation is intentionally not run there; final macOS
+end-to-end verification still requires a disposable account or VM.
 
-For system architecture overview, engine design, and contribution guide, please refer to the [Developer documentation](./docs/dev/README.md).
+See [CONTRIBUTING](.github/CONTRIBUTING.md), [security policy](.github/SECURITY.md),
+and [third-party notices](THIRD_PARTY_NOTICES.md).
 
 ## License
 
-This project is licensed under the [0BSD License](LICENSE) - no strings attached. Meaning you can do whatever you want with it.
-
-For those who fork it and want to publish a new version or something else; if you can, a credit or co-author mention is always welcome :) (though never required).
-
-Thank you!
-
-## Feedback
-
-I'd love to hear your feedback
-
-Feel free to reach out via:
-* [Email](mailto:versedev.store@proton.me)
-* [Twitter](https://twitter.com/versenilvis)
-* [GitHub issues](https://github.com/versenilvis/iris/issues/new)
+The terminal setup is available under the [MIT License](LICENSE). Third-party
+components keep their own licenses.

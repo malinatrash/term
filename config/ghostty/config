@@ -1,15 +1,15 @@
-# malinatrash/term — minimal Ghostty profile for Iris
+# malinatrash/term — минимальный профиль Ghostty для Iris
 font-family = JetBrainsMono Nerd Font Mono
 font-size = 15
 
-# Smooth GPU-animated cursor movement.
+# Плавное движение курсора с GPU-анимацией.
 cursor-style = bar
 cursor-style-blink = false
 cursor-color = #cdd6f4
-custom-shader = ~/.config/ghostty/shaders/cursor_smear.glsl
+custom-shader = __TERM_CURSOR_SHADER__
 custom-shader-animation = true
 
-# Quiet, slightly translucent macOS window.
+# Нейтральное полупрозрачное окно macOS.
 background = #101014
 background-opacity = 0.96
 background-blur-radius = 18
@@ -17,7 +17,7 @@ macos-titlebar-style = transparent
 window-padding-x = 10
 window-padding-y = 8
 
-# Use the same zsh/Iris environment on every Mac.
+# Единое окружение Zsh/Iris на каждом Mac.
 command = /bin/zsh
 macos-option-as-alt = left
 copy-on-select = clipboard

@@ -1,10 +1,6 @@
-/iris
-iris.log
-autocomplete
-temp
-docs/guide.md
-task
-docs/code
-docs/plan
-todo.txt
-scratch/
+.DS_Store
+*.local
+.idea/
+.vscode/
+dist/
+work/

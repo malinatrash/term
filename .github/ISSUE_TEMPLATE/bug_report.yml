@@ -1,0 +1,48 @@
+name: Terminal setup bug
+description: Report an installer, Ghostty, or managed Zsh configuration problem
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach secrets, shell history, or complete backup files.
+        Report Iris application bugs to https://github.com/versenilvis/IRIS/issues.
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and architecture
+      placeholder: "macOS 15.6, Apple Silicon"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Operation
+      options:
+        - Fresh installation
+        - Repeated installation
+        - Check mode
+        - Shell startup
+        - Ghostty startup
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Sanitized output
+      description: Remove usernames, paths, tokens, private hosts, and shell history.
+      render: shell

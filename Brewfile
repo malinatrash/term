@@ -1,3 +1,4 @@
+brew "versenilvis/iris/iris", trusted: true
 brew "eza"
 brew "starship"
 brew "fzf"

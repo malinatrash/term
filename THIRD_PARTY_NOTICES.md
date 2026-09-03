@@ -1,11 +1,20 @@
 # Third-party notices
 
+## Iris
+
+The installer obtains Iris from the official
+[versenilvis/homebrew-iris](https://github.com/versenilvis/homebrew-iris)
+Homebrew tap. Iris is not vendored or rebuilt by this repository and remains
+covered by the [0BSD license](https://github.com/versenilvis/IRIS/blob/main/LICENSE)
+in its upstream source repository.
+
 ## Ghostty cursor smear shader
 
-`config/ghostty/shaders/cursor_smear.glsl` is derived from
-[KroneCorylus/ghostty-shader-playground](https://github.com/KroneCorylus/ghostty-shader-playground).
+`config/ghostty/shaders/cursor_smear.glsl` is derived from the
+[cursor smear shader](https://github.com/KroneCorylus/ghostty-shader-playground/blob/main/public/shaders/cursor_smear.glsl)
+in `KroneCorylus/ghostty-shader-playground`.
 
-Copyright (c) KroneCorylus and contributors
+Copyright (c) 2025 Krone Corylus
 
 MIT License
 
