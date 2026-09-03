@@ -332,7 +332,7 @@ EOF
 
     printf '%s\n' '#compdef term-fixture' '_term-fixture() { :; }' \
         >"${official_prefix}/share/zsh-completions/_term-fixture"
-    printf '%s\n' 'autoload -Uz compinit' 'compinit -D' \
+    printf '%s\n' 'autoload -Uz compinit' 'compinit -u -D' \
         >"${runtime_root}/term/oh-my-zsh/oh-my-zsh.sh"
 
     cat >"${runtime_root}/verify.zsh" <<'EOF'
