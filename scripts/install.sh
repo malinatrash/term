@@ -168,21 +168,21 @@ asset_source() {
     else
         case "$0" in
             */*)
-            script_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" 2>/dev/null && pwd || true)
-            if [ -n "${script_dir}" ]; then
-                candidate_root=$(CDPATH='' cd -- "${script_dir}/.." 2>/dev/null && pwd || true)
-                if [ -n "${candidate_root}" ] &&
-                   [ -f "${candidate_root}/Brewfile" ] &&
-                   [ -d "${candidate_root}/config" ]; then
-                    project_root="${candidate_root}"
+            if script_dir=$(CDPATH='' cd -- "$(dirname -- "$0")" 2>/dev/null && pwd); then
+                if candidate_root=$(CDPATH='' cd -- "${script_dir}/.." 2>/dev/null && pwd); then
+                    if [ -f "${candidate_root}/Brewfile" ] &&
+                       [ -d "${candidate_root}/config" ]; then
+                        project_root="${candidate_root}"
+                    fi
                 fi
             fi
             ;;
         esac
     fi
 
-    [ -n "${project_root}" ] && [ -f "${project_root}/${relative_path}" ] ||
+    if [ -z "${project_root}" ] || [ ! -f "${project_root}/${relative_path}" ]; then
         die "Запустите установщик из полного checkout репозитория term."
+    fi
 
     printf '%s\n' "${project_root}/${relative_path}"
 }
@@ -237,8 +237,9 @@ move_path_to_backup() {
 
     ensure_backup_dir
     backup_target="${BACKUP_DIR}/${backup_relative}"
-    [ ! -e "${backup_target}" ] && [ ! -L "${backup_target}" ] ||
+    if [ -e "${backup_target}" ] || [ -L "${backup_target}" ]; then
         die "Путь резервной копии уже существует: ${backup_target}"
+    fi
     mkdir -p "$(dirname "${backup_target}")"
     mv "${target}" "${backup_target}"
 }

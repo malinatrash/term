@@ -536,6 +536,7 @@ EOF
 
     # shellcheck disable=SC2329
     ghostty_binary() {
+        # shellcheck disable=SC2317
         command -v ghostty
     }
 
